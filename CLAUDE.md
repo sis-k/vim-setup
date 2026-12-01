@@ -30,6 +30,7 @@ The nvim config follows the LazyVim structure:
   - `example.lua` — Template/reference file (skipped via early `return {}`)
   - `mason.lua` — Explicit Mason `ensure_installed` for extra formatters/linters
   - `python.lua` — Points `dap-python` at `bin/debugpy-adapter`; the debugged program runs on the project's interpreter (`$VIRTUAL_ENV`, `$CONDA_PREFIX`, or a venv folder such as `.venv`). Launch configs run from Neovim's working directory (debugpy would use the script's folder); the extra `file (cwd: file's folder)` config runs from the script's folder
+  - `dap.lua` — `<leader>dd` debug mode: single keys step, continue and set breakpoints until `<Esc>`, with a hint line at the bottom right; movement keys (`hjkl`, arrows, page and scroll keys) stay in the mode, any other key leaves it and runs as usual. Not which-key's loop mode, which replays an unknown key as `<leader>d<key>` (`<Up>` became `d<Up>`)
   - `dashboard.lua` — Shows a quote of the day in the snacks.nvim dashboard header, fetched in the background and cached for the day
   - `whichkey.lua` — Names the `<leader>j` notebook group in which-key
   - `cpp.lua` — `cmake-tools.nvim` keys, pickers that only select (a configure preset also selects its build preset), `clangd --query-driver` for cross-compilers on `PATH`, neocmake without parsing the files of `find_package()` packages (faster with big SDKs; package names still complete), and a `gdbserver` debug config through gdb's own DAP mode
@@ -130,6 +131,7 @@ LazyVim extras auto-manage their own LSPs and DAP adapters via Mason (e.g., `pyr
 - `<leader>gv` / `<leader>gV` / `<leader>gq` — Diffview: working-tree changes / current file history (line history in visual mode) / close
 - `<leader>ut` — Toggle the treesitter context header
 - `<leader>cp` — Markdown: toggle the live browser preview (markdown-preview.nvim, LazyVim default; also renders mermaid)
+- `<leader>dd` — Debug mode: then `c` continue, `O` step over, `i` step into, `o` step out, `C` run to cursor, `b` breakpoint, `t` terminate; `<Esc>` leaves
 - `<leader>m` — CMake: configure (`g`, `G` with options), build (`b`), clean (`c`), stop (`x`), and select a configure preset and its build preset (`p`), a build preset (`P`), kit (`k`), build type (`t`) or target (`T`)
 - `<leader>oo` / `<leader>or` — Run a project task, or enter a command if the project has none / always enter a command (Overseer)
 - `<leader>je` / `<leader>js` / `<leader>jq` — Export notebook to a script / serve notebooks in JupyterLab (again to reopen the page) / stop the server
